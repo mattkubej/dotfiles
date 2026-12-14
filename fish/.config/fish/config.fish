@@ -120,8 +120,17 @@ set --export PATH $BUN_INSTALL/bin $PATH
 set -gx EDITOR nvim
 set -gx VISUAL nvim
 
+set -gx KUBECONFIG ~/.kube/framework.yaml
+
+function fw-rebuild
+    ssh -t matt@framework.local 'cd ~/src/homelab && git pull --ff-only && sudo nixos-rebuild switch --flake .#framework'
+end
+
 # Added by Antigravity
 fish_add_path /Users/mattkubej/.antigravity/antigravity/bin
 
 # tec profile (must be last to take precedence over Homebrew)
 test -x /Users/mattkubej/.local/state/tec/profiles/base/current/global/init && /Users/mattkubej/.local/state/tec/profiles/base/current/global/init fish | source
+
+# Added by Antigravity CLI installer
+set -gx PATH "/Users/mattkubej/.local/bin" $PATH

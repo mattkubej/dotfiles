@@ -34,6 +34,8 @@ return {
       local colors = require("catppuccin.palettes").get_palette("frappe")
       vim.api.nvim_set_hl(0, "Whitespace", { fg = colors.surface0 }) -- Very faint
       vim.api.nvim_set_hl(0, "NonText", { fg = colors.surface0 })
+      vim.api.nvim_set_hl(0, "Pmenu", { link = "NormalFloat" })
+      vim.api.nvim_set_hl(0, "PmenuBorder", { link = "FloatBorder" })
     end
   },
   {
